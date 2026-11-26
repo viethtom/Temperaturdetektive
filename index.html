@@ -183,6 +183,7 @@ footer.legal{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);d
 footer.legal summary{cursor:pointer;font-weight:600;color:var(--fg)}
 footer.legal details>div{display:grid;gap:8px;padding-top:8px}
 footer.legal h4{margin:6px 0 0;font-size:.95rem;color:var(--fg)}
+.resetbox{margin-top:28px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
 @media (prefers-reduced-motion:no-preference){
   .thermo{animation:wobble 3.2s ease-in-out infinite;transform-origin:50% 90%}
@@ -280,13 +281,8 @@ footer.legal h4{margin:6px 0 0;font-size:.95rem;color:var(--fg)}
       <li>Eine Zeit gilt als richtig, wenn sie höchstens 15 Sekunden vom Plan abweicht. Echte Zeiten weichen etwas vom Plan ab, das ist ein guter Gesprächsanlass.</li>
       <li>Der Sensor braucht etwa 20 bis 30 Sekunden, bis er die Temperatur erreicht. Darum gibt es nur 30, 60 oder 90 Sekunden.</li>
       <li>Die Daten bleiben auf dem iPad, auch wenn Safari geschlossen wird. Kein privates Surfen benutzen.</li>
-      <li>Nach einer Runde: <b>Neues Spiel</b> drücken und in SPARKvue ein neues Experiment starten.</li>
+      <li>Nach einer Runde: unten auf <b>Zurücksetzen</b> tippen und in SPARKvue ein neues Experiment starten. Bei <b>Neue Runde</b> bleibt das Messprotokoll erhalten, bei <b>Alles löschen</b> ist das iPad wieder leer.</li>
     </ul>
-    <div class="row"><button type="button" class="danger" id="resetBtn">Neues Spiel</button></div>
-    <div class="confirm" id="resetConfirm" hidden>
-      <p><b>Wirklich alles löschen?</b> Protokoll, Plan und Vermutungen sind dann weg.</p>
-      <div class="row"><button type="button" class="danger" id="resetYes">Ja, alles löschen</button><button type="button" id="resetNo">Nein</button></div>
-    </div>
   </details>
 </section>
 
@@ -393,6 +389,19 @@ footer.legal h4{margin:6px 0 0;font-size:.95rem;color:var(--fg)}
   <div id="solArea"></div>
   <noscript><p class="nojs"><b>Lösung in der Excel-Datei:</b> Finger lange auf einen Reiter unten → Einblenden → <b>Geheim</b>. Dort stehen Punkte, grün und rot.</p></noscript>
 </section>
+<div class="box resetbox">
+  <div class="row"><button type="button" class="danger" id="resetBtn">Zurücksetzen</button><span class="muted">Für eine neue Runde</span></div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <p><b>Was soll gelöscht werden?</b></p>
+    <div class="row">
+      <button type="button" class="main" id="resetRound">Neue Runde (Protokoll bleibt)</button>
+      <button type="button" class="danger" id="resetYes">Alles löschen</button>
+      <button type="button" id="resetNo">Abbrechen</button>
+    </div>
+    <p class="muted">Neue Runde löscht Team-Name, geheimen Plan und Vermutungen. Alles löschen leert auch das Messprotokoll.</p>
+  </div>
+</div>
+
 <footer class="legal">
 <details><summary>Impressum</summary><div>
 <p><b>Angaben gemäß § 5 DDG</b><br>Thomas Vieth<br>Kaiserin Augusta Schule<br>Georgstr. 10<br>50676 Köln</p>
@@ -647,7 +656,8 @@ footer.legal h4{margin:6px 0 0;font-size:.95rem;color:var(--fg)}
 
   $('#resetBtn').onclick=()=>{$('#resetConfirm').hidden=false};
   $('#resetNo').onclick=()=>{$('#resetConfirm').hidden=true};
-  $('#resetYes').onclick=()=>{S=blank();save();$('#resetConfirm').hidden=true;renderAll();go('spiel')};
+  $('#resetYes').onclick=()=>{S=blank();save();$('#resetConfirm').hidden=true;confirmHide=false;confirmSolve=false;renderAll();go('spiel')};
+  $('#resetRound').onclick=()=>{const keep=S.proto;S=blank();S.proto=keep;save();$('#resetConfirm').hidden=true;confirmHide=false;confirmSolve=false;renderAll();go('messen')};
 
   renderAll(); route(hashView()||'spiel');
 })();
